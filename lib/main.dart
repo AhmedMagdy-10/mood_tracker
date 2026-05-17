@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MoodTrackerApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MoodTrackerApp extends StatelessWidget {
+  const MoodTrackerApp({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Container());
+    return ChangeNotifierProvider(
+      create: (_) => MoodProvider(),
+      child: MaterialApp(
+        title: 'Mood Tracker',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+          useMaterial3: true,
+          fontFamily: 'SF Pro',
+        ),
+        home: const HomeScreen(),
+      ),
+    );
   }
 }
